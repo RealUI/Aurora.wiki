@@ -14,3 +14,22 @@ actually doesn't due to modern naming practices.
 
 **Returns:**
 * `widgetName` - the name of the given widget _(string)_
+
+***
+
+### Util.GetTextureKit(_textureKit_)
+
+Provides the skin colors for a given textureKit.
+
+**Args:**
+* `textureKit` - the widget to fine a name for _(string)_
+
+**Returns:**
+* `kit` - the name of the given widget _(table)_
+
+    The table `colors` contains the following keys:
+    * `color` - the primary kit color _(ColorMixin)_
+    * `backdrop` - a backdrop color _(ColorMixin)_
+    * `title` - a title text color _(ColorMixin)_
+    * `text` - a regular text color _(ColorMixin)_
+    * `emblem` - an atlas name _(string)_

@@ -24,16 +24,16 @@ This extends the original method by adding support for non-object colors.
 
 ### ColorMixin:Hue(_delta_)
 
-See Color.Hue
+See [Color.Hue]
 
 ***
 
 ### ColorMixin:Saturation(_delta_)
 
-See Color.Saturation
+See [Color.Saturation]
 
 ***
 
 ### ColorMixin:Lightness(_delta_)
 
-See Color.Lightness
+See [Color.Lightness]
