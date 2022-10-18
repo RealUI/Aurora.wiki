@@ -9,14 +9,18 @@ Aurora also provides an implementation of [[CUSTOM_CLASS_COLORS]].
 
 ### Color.Create(_r, g, b[, a]_)
 
-Create a new color with the given color values. If `a` is not provided,
-it defaults to `1`.
+Create a new color object with the given color values. If an alpha value is not
+provided, it defaults to `1` or `FF`.
 
 **Args:**
 * `r` - red value between 0 and 1 _(number)_
 * `g` - green value between 0 and 1 _(number)_
 * `b` - blue value between 0 and 1 _(number)_
 * `a` - _optional_ alpha value between 0 and 1 _(number)_
+
+OR
+
+* `hexColor` - hexadecimal digets in the format RRGGBB or AARRGGBB _(string)_
 
 **Returns:**
 * `color` - a new color object _(ColorMixin)_
