@@ -102,3 +102,51 @@ These colors are used extensively in the UI skins.
 * `Color.highlight` - defaults to the player's class color
 * `Color.button` - defaults to `Color.grayDark`
 * `Color.frame` - defaults to `Color.black`
+* `Color.border` - defaults to 0.15, 0.15, 0.15 — UI element borders
+
+***
+
+### Color.Modes
+
+Named palette presets for the color mode system. Each entry defines:
+  - tokens: replacement values for the neutral Color.* palette tokens
+  - highlightBoost: optional descriptor applied transiently in Color.GetHighlightColor()
+
+Adding a new mode requires only a new table entry — no code changes elsewhere.
+
+***
+
+### Color.GetActiveMode()
+
+Returns the name of the currently active color mode.
+
+**Returns:**
+* `name` - the active mode name _(string)_
+
+***
+
+### Color.SetMode(_name_)
+
+Switch the active color mode. Applies the named mode's palette tokens
+to the live `Color.*` objects, updates `activeMode` and
+`AuroraConfig.colorMode`, broadcasts to all registered elements, and
+dispatches a CONFIG_CHANGED event.
+
+No-op if `name` is already the active mode or is not a valid mode name.
+
+**Args:**
+* `name` - a key in `Color.Modes` _(string)_
+
+***
+
+### Color.PreviewMode(_name_)
+
+Temporarily apply the named mode's palette tokens and highlight boost
+to all registered UI elements via `Color.PreviewHighlightColor`. Does
+**not** persist the change to `activeMode` or `AuroraConfig.colorMode`.
+
+Used by the RealUI display wizard preview frame to show how a mode
+looks before it is confirmed.
+
+**Args:**
+* `name` - a key in `Color.Modes` _(string)_
