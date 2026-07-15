@@ -14,6 +14,18 @@ is a no-op.
 
 ***
 
+### Util.HideFrameTextures(_frame[, useAlpha]_)
+
+Hides every Texture region directly attached to the frame; FontStrings are
+left alone. Useful for classic frames whose sheet art is layered as unnamed
+quadrant textures (character sheet, quest panels, etc.).
+
+Pass `useAlpha` when Blizzard code re-SetTextures the regions at runtime
+(bags, loot portrait): SetAlpha(0) survives texture swaps, SetTexture("")
+does not.
+
+***
+
 ### Util.GetName(_widget_)
 
 Iterates through the widget hierarchy, starting with the given widget,
