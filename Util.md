@@ -5,8 +5,7 @@ Helpful functions for layout, widget info, and debugging.
 ### Util.SkinOnce(_frame, skinFunc_)
 
 Guards a skinning function to run at most once per frame. If `frame`
-is nil or already skinned (`frame._auroraSkinned` is truthy), the call
-is a no-op.
+is nil or already skinned, the call is a no-op.
 
 **Args:**
 * `frame`    - the widget to skin _(Frame|nil)_
