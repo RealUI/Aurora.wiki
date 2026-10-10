@@ -116,6 +116,17 @@ Adding a new mode requires only a new table entry — no code changes elsewhere.
 
 ***
 
+### Color.SetTokenOverride(_token, color_)
+
+Pin a palette token's RGB above the colour mode, or release it with `nil`.
+Applies immediately and survives later mode switches.
+
+**Args:**
+* `token` - `"frame"` or `"button"` _(string)_
+* `color` - the colour to pin, or `nil` to follow the mode again _(Color, optional)_
+
+***
+
 ### Color.GetActiveMode()
 
 Returns the name of the currently active color mode.
