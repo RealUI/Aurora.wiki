@@ -1,129 +1,3 @@
-### Theme.RegisterFrame(_frame, handler_)
-
-Register a frame for theming with a specific handler.
-
-**Args:**
-* `frame` - the frame to register _(Frame)_
-* `handler` - the skin handler function name or function _(string|function)_
-
-***
-
-### Theme.IsFrameProcessed(_frame_)
-
-Check if a frame has already been themed.
-
-**Args:**
-* `frame` - the frame to check _(Frame)_
-
-**Returns:**
-* `processed` - whether the frame has been processed _(boolean)_
-
-***
-
-### Theme.DetectFrameType(_frame_)
-
-Automatically detect the appropriate handler for a frame based on its type.
-
-**Args:**
-* `frame` - the frame to detect _(Frame)_
-
-**Returns:**
-* `handler` - the handler function name or nil _(string|nil)_
-
-***
-
-### Theme.ProcessFrame(_frame[, handler]_)
-
-Process a single frame and apply theming.
-
-**Args:**
-* `frame` - the frame to process _(Frame)_
-* `handler` - optional handler function name or function _(string|function)_
-
-**Returns:**
-* `success` - whether processing succeeded _(boolean)_
-* `error` - error message if failed _(string|nil)_
-
-***
-
-### Theme.ProcessQueue()
-
-Process all frames in the pending queue.
-
-**Returns:**
-* `processed` - number of frames successfully processed _(number)_
-* `failed` - number of frames that failed processing _(number)_
-
-***
-
-### Theme.ProcessChildren(_parent[, recursive]_)
-
-Process all children of a parent frame.
-
-**Args:**
-* `parent` - the parent frame _(Frame)_
-* `recursive` - whether to process children recursively _(boolean)_
-
-**Returns:**
-* `processed` - number of frames processed _(number)_
-
-***
-
-### Theme.ProcessRegions(_parent_)
-
-Process all regions (textures, font strings) of a parent frame.
-
-**Args:**
-* `parent` - the parent frame _(Frame)_
-
-**Returns:**
-* `processed` - number of regions processed _(number)_
-
-***
-
-### Theme.GetStats()
-
-Get theme engine processing statistics.
-
-**Returns:**
-* `stats` - processing statistics table _(table)_
-
-***
-
-### Theme.ResetStats()
-
-Reset theme engine processing statistics.
-
-***
-
-### Theme.ClearProcessedFrames()
-
-Clear the processed frames registry. Use with caution.
-
-***
-
-### Theme.RegisterDynamicHandler(_pattern, handler_)
-
-Register a handler for dynamically created frames matching a pattern.
-
-**Args:**
-* `pattern` - lua pattern to match frame names _(string)_
-* `handler` - the skin handler function name or function _(string|function)_
-
-***
-
-### Theme.CheckDynamicFrame(_frame_)
-
-Check if a frame matches any dynamic handler patterns and process it.
-
-**Args:**
-* `frame` - the frame to check _(Frame)_
-
-**Returns:**
-* `handled` - whether the frame was handled _(boolean)_
-
-***
-
 ### Theme.SetGlobalAlpha(_alpha_)
 
 Set the global alpha value for all themed elements.
@@ -200,10 +74,12 @@ Update a specific frame's alpha value.
 
 ### Theme.UpdateAllFrameAlpha()
 
-Update alpha for all processed frames.
+Run the registered alpha callbacks with the current alpha. (It also walked
+the frame-pattern route's registry of processed frames, which nothing ever
+filled; that route is gone, B261 task 6.2.)
 
 **Returns:**
-* `updated` - number of frames updated _(number)_
+* `updated` - number of frames updated, always 0 _(number)_
 
 ***
 
